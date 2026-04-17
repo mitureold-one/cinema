@@ -1,0 +1,177 @@
+.wrapper {
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0;
+    position: relative;
+    z-index: 10;
+}
+
+.searchContainer {
+    display: flex;
+    align-items: center;
+    min-height: 72px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border-glass); /* Variável Global */
+    border-radius: 999px;
+    padding: 10px 14px;
+    transition: all 0.4s ease;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.searchContainer:focus-within {
+    border-color: var(--gold-primary); /* Variável Global */
+    box-shadow: 0 0 20px var(--gold-glow); /* Variável Global */
+    transform: translateY(-2px);
+}
+
+.icon {
+    color: var(--text-muted); /* Variável Global */
+    margin-left: 10px;
+}
+
+.input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary); /* Variável Global */
+    padding: 12px 18px;
+    font-size: 1rem;
+    /* A fonte já vem herdada do body, mas podemos reforçar */
+    font-family: inherit;
+}
+
+.input::placeholder {
+    color: #555; /* Mantido fixo ou pode usar outra variável de cinza escuro */
+}
+
+.searchButton {
+    /* Usando o degradê com as variáveis de ouro */
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+    color: #000;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 100px;
+    font-weight: 800;
+    letter-spacing: 0.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.searchButton:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+    box-shadow: 0 0 15px var(--gold-glow);
+}
+
+.searchButton:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.errorMessage {
+    color: #ff8d8d;
+    margin: 0.5rem 0 0;
+    text-align: center;
+}
+
+.resultInfo {
+    color: var(--text-muted);
+    margin: 0.75rem 0 0;
+    text-align: center;
+}
+
+.movieGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2.5rem;
+    padding: 3rem 0;
+}
+
+.featureSection {
+    margin-top: 1rem;
+}
+
+.featureHeader {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.featureTitle {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--text-primary);
+}
+
+.featureSubtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0 0 2.5rem;
+}
+
+.pageButton {
+    padding: 0.65rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    background: transparent;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.pageButton:hover:not(:disabled) {
+    border-color: var(--gold-primary);
+    color: var(--gold-primary);
+}
+
+.pageButton:disabled {
+    color: var(--text-muted);
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pageIndicator {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+/* Ajuste para celular */
+@media (max-width: 600px) {
+    .searchButton {
+        display: none;
+    }
+
+    .searchContainer {
+        min-height: 64px;
+        padding: 8px 12px;
+    }
+
+    .movieGrid {
+        gap: 1.5rem;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    }
+
+    .featureHeader {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+}
